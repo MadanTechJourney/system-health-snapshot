@@ -1,50 +1,68 @@
-# System Health Snapshot
+# System Health Snapshot 🖥️
 
-A small, beginner-friendly Python program that reports disk space and scans a
-folder for its total size and largest files. It uses only Python's standard
-library; no extra packages are needed.
+A beginner-friendly Python project that monitors computer disk space, folder sizes, and the five largest files.
 
-## What it reports
+## Features
+- Checks total, used, and free disk space.
+- Calculates folder size.
+- Finds the top 5 largest files.
+- Displays sizes in KB, MB, and GB.
+- Saves timestamped summaries in `health_log.txt`.
+- Handles invalid folder paths.
 
-- Total, used, and free space on the disk containing the selected folder.
-- The combined size of accessible files in that folder and its subfolders.
-- Up to five largest accessible files.
-- File and folder sizes in readable units (B, KB, MB, GB, and TB).
-- The report date and time, plus a one-line summary appended to
-  `health_log.txt` after each successful run.
+## Technologies Used
+- Python 3
+- os
+- shutil
+- datetime
 
-If the entered folder does not exist, the program displays a friendly message
-and does not append a log entry. Files that cannot be accessed are skipped.
+## How to Run
 
-## Requirements
+1. Clone the repository:
 
-- Python 3.6 or newer
-- No third-party packages
+```bash
+git clone https://github.com/MadanTechJourney/system-health-snapshot.git
+```
 
-## Run the program
+2. Open the project folder:
 
-1. Open the project folder in VS Code.
-2. Open a terminal with **Terminal > New Terminal**.
-3. Run:
+```bash
+cd system-health-snapshot
+```
 
-   ```powershell
-   python monitor.py
-   ```
+3. Run the program:
 
-   If `python` is not recognized on Windows, try:
+```bash
+python monitor.py
+```
 
-   ```powershell
-   py monitor.py
-   ```
+4. Enter a folder path when prompted, for example:
 
-4. Enter a folder path when prompted, such as:
+```text
+C:\Users\YourName\Downloads
+```
 
-   ```text
-   C:\Users\YourName\Downloads
-   ```
+Press Enter to scan the current folder.
 
-   Press Enter without entering a path to scan the current working folder.
+## Project Structure
 
-The program creates or updates `health_log.txt` in the terminal's current
-working folder. Each successful run appends exactly one summary line. The log,
-Python bytecode caches, and virtual environment folder are excluded from Git.
+```text
+system-health-snapshot/
+├── monitor.py
+├── README.md
+├── .gitignore
+└── health_log.txt
+```
+
+## Learning Outcomes
+- Python functions and file handling.
+- Working with folders using `os.walk()`.
+- Disk monitoring using `shutil`.
+- Exception handling and logging.
+
+## Author
+**Madan Kumar G**
+
+GitHub: [MadanTechJourney](https://github.com/MadanTechJourney)
+
+⭐ Built as part of my internship learning journey.
