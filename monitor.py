@@ -1,9 +1,10 @@
 import os
 import shutil
 from datetime import datetime
+from typing import List, Tuple
 
 
-def human_size(num_bytes):
+def human_size(num_bytes: int) -> str:
     """Convert bytes into a readable KB, MB, or GB value."""
     size = float(num_bytes)
     units = ["B", "KB", "MB", "GB", "TB"]
@@ -16,7 +17,7 @@ def human_size(num_bytes):
     return f"{size:.1f} TB"
 
 
-def disk_usage(path):
+def disk_usage(path: str) -> Tuple[float, float, float]:
     """Return total, used, and free disk space in GB."""
     usage = shutil.disk_usage(path)
     total = usage.total / (1024 ** 3)
@@ -25,7 +26,7 @@ def disk_usage(path):
     return total, used, free
 
 
-def folder_size(path):
+def folder_size(path: str) -> int:
     """Calculate the total size of all accessible files in a folder."""
     total_size = 0
 
@@ -43,12 +44,13 @@ def folder_size(path):
     return total_size
 
 
-def largest_files(path, n):
+def largest_files(path: str, n: int) -> List[Tuple[int, str]]:
     """Return up to n largest accessible files as (size, filepath) tuples."""
     files_found = []
 
     for root, directories, files in os.walk(path):
         directories.sort()
+        files.sort()
         for name in files:
             file_path = os.path.join(root, name)
 
@@ -62,7 +64,7 @@ def largest_files(path, n):
     return files_found[:n]
 
 
-def main():
+def main() -> None:
     print("=" * 50)
     print("           SYSTEM HEALTH SNAPSHOT")
     print("=" * 50)
@@ -80,12 +82,7 @@ def main():
         print("\nSorry, that folder does not exist. Please check the path.")
         return
 
-    # Check the disk containing the selected folder.
-    drive_path = os.path.splitdrive(folder_path)[0] + os.sep
-    if not drive_path.strip(os.sep):
-        drive_path = os.sep
-
-    total, used, free = disk_usage(drive_path)
+    total, used, free = disk_usage(folder_path)
     free_percent = (free / total) * 100 if total > 0 else 0
 
     size = folder_size(folder_path)
