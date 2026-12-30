@@ -36,13 +36,7 @@ cd system-health-snapshot
 python monitor.py
 ```
 
-4. Enter a folder path when prompted, for example:
-
-```text
-C:\Users\YourName\Downloads
-```
-
-Press Enter to scan the current folder.
+4. Enter a folder path when prompted, for example C:\Users\YourName\Downloads, or press Enter to scan the current folder.
 
 ## Project Structure
 
